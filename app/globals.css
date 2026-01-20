@@ -1,0 +1,487 @@
+/**
+ * ============================================
+ * Apple-Inspired Premium Dark Theme
+ * ============================================
+ * Design Principles:
+ * - Pure grayscale palette with sophisticated contrast
+ * - Fluid animations with spring physics
+ * - Subtle depth through layered shadows and blur
+ * - Intentional spacing and typography
+ * - Micro-interactions for delightful UX
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ==================== Core Colors ==================== */
+    /* Pure grayscale system with precise luminance control */
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+
+    /* Surface colors with slight elevation */
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 96%;
+
+    /* Primary actions - high contrast white */
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 8%;
+
+    /* Secondary surfaces */
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96%;
+
+    /* Muted content */
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 55%;
+
+    /* Accent highlights */
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 96%;
+
+    /* Destructive actions */
+    --destructive: 0 75% 52%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and dividers */
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 80%;
+
+    /* ==================== Spacing System ==================== */
+    --radius: 0.625rem;
+
+    /* ==================== Animation Timing ==================== */
+    --animation-fast: 150ms;
+    --animation-base: 250ms;
+    --animation-slow: 350ms;
+
+    /* Easing functions - Apple-style springs */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ==================== Depth Layers ==================== */
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.6);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.7), 0 8px 10px -6px rgb(0 0 0 / 0.7);
+
+    /* ==================== Blur Effects ==================== */
+    --blur-sm: blur(8px);
+    --blur-md: blur(12px);
+    --blur-lg: blur(20px);
+    --blur-xl: blur(40px);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Focus visible outline */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    transition: all var(--animation-base) var(--ease-out-quart);
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted) / 0.4);
+    border-radius: 4px;
+    transition: background var(--animation-base) var(--ease-out-quart);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted) / 0.6);
+  }
+}
+
+@layer components {
+  /* ==================== Premium Scrollbar ==================== */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted) / 0.4) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-muted/40 rounded-full;
+    transition: background var(--animation-base) var(--ease-out-quart);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted/60;
+  }
+
+  /* ==================== Premium Markdown Typography ==================== */
+  .markdown-content {
+    @apply text-foreground leading-7;
+  }
+
+  .markdown-content h1,
+  .markdown-content h2,
+  .markdown-content h3,
+  .markdown-content h4,
+  .markdown-content h5,
+  .markdown-content h6 {
+    @apply font-bold mt-8 mb-4 text-foreground tracking-tight;
+  }
+
+  .markdown-content h1 {
+    @apply text-4xl;
+    background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--foreground) / 0.7) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .markdown-content h2 {
+    @apply text-3xl;
+  }
+
+  .markdown-content h3 {
+    @apply text-2xl;
+  }
+
+  .markdown-content h4 {
+    @apply text-xl;
+  }
+
+  .markdown-content p {
+    @apply mb-4 leading-7;
+  }
+
+  .markdown-content ul,
+  .markdown-content ol {
+    @apply mb-6 ml-6 space-y-2;
+  }
+
+  .markdown-content ul {
+    @apply list-disc;
+  }
+
+  .markdown-content ol {
+    @apply list-decimal;
+  }
+
+  .markdown-content li {
+    @apply leading-relaxed;
+  }
+
+  .markdown-content code {
+    @apply bg-secondary/50 px-2 py-1 rounded-md text-sm font-mono;
+    border: 1px solid hsl(var(--border));
+  }
+
+  .markdown-content pre {
+    @apply bg-secondary/30 p-4 rounded-xl mb-6 overflow-x-auto border border-border;
+  }
+
+  .markdown-content pre code {
+    @apply bg-transparent p-0 border-0;
+  }
+
+  .markdown-content blockquote {
+    @apply border-l-4 border-primary/30 pl-4 italic mb-6 text-muted-foreground;
+    background: linear-gradient(90deg, hsl(var(--secondary) / 0.3) 0%, transparent 100%);
+    padding: 1rem 1rem 1rem 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .markdown-content a {
+    @apply text-primary underline underline-offset-4 decoration-primary/50;
+    transition: all var(--animation-base) var(--ease-out-quart);
+  }
+
+  .markdown-content a:hover {
+    @apply decoration-primary;
+  }
+
+  .markdown-content table {
+    @apply w-full mb-6 border-collapse rounded-xl overflow-hidden;
+  }
+
+  .markdown-content th,
+  .markdown-content td {
+    @apply border border-border px-4 py-3 text-left;
+  }
+
+  .markdown-content th {
+    @apply bg-secondary/50 font-semibold;
+  }
+
+  .markdown-content tr:hover td {
+    @apply bg-secondary/20;
+  }
+
+  .markdown-content img {
+    @apply max-w-full h-auto rounded-xl my-6 shadow-lg;
+  }
+
+  .markdown-content hr {
+    @apply border-border my-8;
+    border-top-width: 1px;
+  }
+}
+
+/* ==================== Code Highlighting ==================== */
+.hljs {
+  background: hsl(var(--secondary) / 0.3) !important;
+  color: hsl(var(--foreground)) !important;
+  padding: 1rem !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid hsl(var(--border)) !important;
+}
+
+/* ==================== Premium Animations ==================== */
+
+/* Smooth fade in */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in var(--animation-slow) var(--ease-out-expo);
+}
+
+/* Scale in */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in var(--animation-base) var(--ease-out-expo);
+}
+
+/* Slide in from left */
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left var(--animation-base) var(--ease-out-expo);
+}
+
+/* Slide in from right */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right var(--animation-base) var(--ease-out-expo);
+}
+
+/* Spin animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-25%);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    to right,
+    hsl(var(--secondary) / 0.3) 0%,
+    hsl(var(--secondary) / 0.6) 50%,
+    hsl(var(--secondary) / 0.3) 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* ==================== Interactive States ==================== */
+
+/* Drag active state */
+.drag-active {
+  @apply border-primary bg-primary/10 scale-[1.01];
+}
+
+/* Block highlight pulse */
+@keyframes highlight-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0px hsl(var(--primary) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+  }
+}
+
+.block-highlight {
+  animation: highlight-pulse 1s var(--ease-out-expo);
+}
+
+/* Smooth scroll */
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+/* ==================== Premium Effects ==================== */
+
+/* Glass morphism effect */
+.glass {
+  background: hsl(var(--card) / 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+/* Subtle glow effect */
+.glow-sm {
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.1);
+}
+
+.glow-md {
+  box-shadow: 0 0 40px hsl(var(--primary) / 0.15);
+}
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform var(--animation-base) var(--ease-out-expo),
+    box-shadow var(--animation-base) var(--ease-out-expo);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Focus ring enhancement */
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Comparison panel */
+.comparison-panel {
+  @apply relative;
+  transition: all var(--animation-base) var(--ease-out-quart);
+}
+
+.comparison-panel:hover {
+  @apply shadow-lg;
+}
